@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Pessoas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 250px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            min-height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Cadastro de Pessoas</h1>
+    <h3>Inserir Pessoa</h3> <input type="text" id="nome" placeholder="Nome"><br> <input type="number" id="idade"
+        placeholder="Idade (18 a 24)"><br> <input type="text" id="telefone" placeholder="Telefone"><br> <input
+        type="text" id="cidade" placeholder="Cidade"><br> <button onclick="inserirPessoa()">Inserir Pessoa</button>
+    <hr>
+    <h3>Consultas</h3> <button onclick="consultarTodas()">Consultar Todas</button> <br><br> <input type="text"
+        id="buscaNome" placeholder="Digite o nome"> <button onclick="consultarPorNome()">Consultar por Nome</button>
+    <button onclick="removerPessoa()">Remover Pessoa</button>
+    <div id="resultado"> Resultado aparecerá aqui... </div>
+    <script>
+        let pessoas = [];
+        function inserirPessoa() {
+            let nome = document.getElementById("nome").value.trim();
+            let idade = Number(document.getElementById("idade").value);
+            let telefone = document.getElementById("telefone").value.trim();
+            let cidade = document.getElementById("cidade").value.trim();
+            if (nome === "") {
+                alert("Digite o nome.");
+                return;
+            }
+            if (idade < 18 || idade > 24) {
+                alert("A idade deve estar entre 18 e 24 anos.");
+                return;
+            }
+            if (telefone === "") {
+                alert("Digite o telefone."); return;
+            }
+            if (cidade === "") {
+                alert("Digite a cidade.");
+                return;
+            }
+            let pessoa = { nome: nome, idade: idade, telefone: telefone, cidade: cidade };
+            pessoas.push(pessoa);
+            alert("Cadastro realizado com sucesso!");
+            document.getElementById("nome").value = "";
+            document.getElementById("idade").value = "";
+            document.getElementById("telefone").value = "";
+            document.getElementById("cidade").value = "";
+        }
+
+        function consultarTodas() {
+            let resultado = document.getElementById("resultado");
+            if (pessoas.length === 0) {
+                resultado.innerHTML = "<p>Nenhum cadastro encontrado.</p>";
+                return;
+            }
+            let texto = "<h3>Lista de Pessoas</h3>";
+            for (let i = 0; i < pessoas.length; i++) {
+                texto += ` <hr> <strong>Cadastro ${i + 1}</strong><br> Nome: ${pessoas[i].nome}<br> 
+                    Idade: ${pessoas[i].idade}<br> 
+                    Telefone: ${pessoas[i].telefone}<br> Cidade: ${pessoas[i].cidade}<br> `;
+            }
+            resultado.innerHTML = texto;
+        }
+
+        function consultarPorNome() {
+            let busca = document.getElementById("buscaNome").value.trim();
+            let resultado = document.getElementById("resultado");
+            let encontrado = false;
+            for (let i = 0; i < pessoas.length; i++) {
+                if (pessoas[i].nome.toLowerCase() === busca.toLowerCase()) { resultado.innerHTML = ` <h3>Pessoa Encontrada</h3> Nome: ${pessoas[i].nome}<br> Idade: ${pessoas[i].idade}<br> Telefone: ${pessoas[i].telefone}<br> Cidade: ${pessoas[i].cidade} `; encontrado = true; break; }
+            }
+            if (!encontrado) {
+                resultado.innerHTML = "<p>Pessoa não encontrada.</p>";
+            }
+        }
+
+        function removerPessoa() {
+            let nomeRemover = document.getElementById("buscaNome").value.trim();
+            let indice = -1;
+            for (let i = 0; i < pessoas.length; i++) {
+                if (pessoas[i].nome.toLowerCase() === nomeRemover.toLowerCase()) {
+                    indice = i;
+                    break;
+                }
+            } if (indice >= 0) {
+                pessoas.splice(indice, 1);
+                document.getElementById("resultado").innerHTML = "<p>Pessoa removida com sucesso!</p>";
+            }
+            else {
+                document.getElementById("resultado").innerHTML = "<p>Pessoa não encontrada.</p>";
+            }
+        } </script>
+</body>
+
+</html>
